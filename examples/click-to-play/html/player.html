@@ -1,0 +1,41 @@
+<style>
+  .play {
+    display: inline-grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .play > * { grid-area: 1 / 1; }
+  .play img { max-width: 100%; height: auto; }
+  .play svg { place-self: center; }
+</style>
+
+<button
+  class="play"
+  type="button"
+  data-player="https://player.vimeo.com/video/466491?autoplay=1"
+  aria-label="Play Drifters of the deep"
+>
+  <img src="https://vumbnail.com/466491.jpg" alt=""
+    width="640" height="360">
+  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+    <circle cx="32" cy="32" r="32" fill="#000" fill-opacity="0.7" />
+    <path d="M25 20v24l21-12z" fill="#fff" />
+  </svg>
+</button>
+
+<script>
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-player]");
+    if (!button) return;
+    const player = document.createElement("iframe");
+    player.src = button.dataset.player;
+    player.title = button.getAttribute("aria-label");
+    player.width = "640";
+    player.height = "360";
+    player.allow = "autoplay; fullscreen; picture-in-picture";
+    button.replaceWith(player);
+    player.focus();
+  });
+</script>

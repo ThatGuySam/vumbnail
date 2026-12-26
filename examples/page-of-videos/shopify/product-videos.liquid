@@ -1,0 +1,39 @@
+{% assign videos = product.media | where: 'media_type', 'external_video' %}
+<ul class="videos">
+  {% for video in videos %}
+    {% if video.host == 'vimeo' %}
+      {% assign link = 'https://vimeo.com/' | append: video.external_id %}
+    {% else %}
+      {% assign link = 'https://www.youtube.com/watch?v=' | append: video.external_id %}
+    {% endif %}
+    <li>
+      <a href="{{ link }}">
+        <img src="https://vumbnail.com/{{ video.external_id }}.jpg"
+          alt="Watch {{ video.alt | default: product.title | escape }}"
+          width="640" height="360" loading="lazy">
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% stylesheet %}
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .videos img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Product videos", "presets": [{ "name": "Product videos" }] }
+{% endschema %}

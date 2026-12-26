@@ -1,0 +1,10 @@
+.play {
+  display: inline-grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.play > * { grid-area: 1 / 1; }
+.play img { max-width: 100%; height: auto; }
+.play svg { place-self: center; }

@@ -1,0 +1,11 @@
+{% assign videos = product.media | where: 'media_type', 'external_video' %}
+{% for video in videos %}
+  <img
+    src="https://vumbnail.com/{{ video.external_id }}.jpg"
+    alt="{{ video.alt | escape }}"
+    width="640"
+    height="360"
+    loading="lazy"
+    style="width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover"
+  >
+{% endfor %}

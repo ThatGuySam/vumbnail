@@ -1,0 +1,45 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+const player = `https://player.vimeo.com/video/${id}?autoplay=1`;
+---
+
+<button class="play" type="button" data-player={player} aria-label={`Play ${title}`}>
+  <img src={`https://vumbnail.com/${id}.jpg`} alt="" width="640" height="360" />
+  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+    <circle cx="32" cy="32" r="32" fill="#000" fill-opacity="0.7"></circle>
+    <path d="M25 20v24l21-12z" fill="#fff"></path>
+  </svg>
+</button>
+
+<style>
+  .play {
+    display: inline-grid;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .play > * { grid-area: 1 / 1; }
+  .play img { max-width: 100%; height: auto; }
+  .play svg { place-self: center; }
+</style>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const button = target?.closest<HTMLElement>("[data-player]");
+    if (!button?.dataset.player) return;
+    const player = document.createElement("iframe");
+    player.src = button.dataset.player;
+    player.title = button.getAttribute("aria-label") ?? "Video";
+    player.width = "640";
+    player.height = "360";
+    player.allow = "autoplay; fullscreen; picture-in-picture";
+    button.replaceWith(player);
+    player.focus();
+  });
+</script>

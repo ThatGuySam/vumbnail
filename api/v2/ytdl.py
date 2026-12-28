@@ -1,10 +1,10 @@
 from starlette.responses import JSONResponse
-import youtube_dl
+import yt_dlp
 from fastapi import FastAPI, HTTPException, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import PlainTextResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
-from youtube_dl.version import __version__ as youtube_dl_version
+from yt_dlp.version import __version__ as yt_dlp_version
 
 # DEFAULT_FORMAT = "bestvideo+bestaudio/best"
 DEFAULT_FORMAT = "http-240p/http-360p/worstvideo[ext=mp4]/mp4"
@@ -20,7 +20,9 @@ async def http_exception_handler(request, exc):
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request, exc):
-    return PlainTextResponse(str(exc), status_code=status.HTTP_400_BAD_REQUEST)
+    # str(exc) includes server file paths in current FastAPI versions.
+    detail = "; ".join(f"{'.'.join(map(str, error['loc']))}: {error['msg']}" for error in exc.errors())
+    return PlainTextResponse(detail, status_code=status.HTTP_400_BAD_REQUEST)
 
 
 @app.get("/api/info", status_code=status.HTTP_200_OK)
@@ -31,7 +33,7 @@ async def get_info(q: str, f: str = DEFAULT_FORMAT):
         "retries": 3,
         "encoding": "utf8",
     }
-    with youtube_dl.YoutubeDL(ydl_opts) as ydl:
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         try:
             res = ydl.extract_info(q, download=False)
             return JSONResponse(res, headers={"Cache-Control": "no-store, s-maxage=0"})
@@ -41,4 +43,4 @@ async def get_info(q: str, f: str = DEFAULT_FORMAT):
 
 @app.get("/api/version", status_code=status.HTTP_200_OK)
 async def get_version():
-    return PlainTextResponse(youtube_dl_version)
+    return PlainTextResponse(yt_dlp_version)

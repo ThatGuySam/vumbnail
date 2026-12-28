@@ -12,8 +12,5 @@
     },
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1"
-    },
-    "dependencies": {
-        "vercel": "^34.1.3"
     }
 }

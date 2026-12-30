@@ -15,6 +15,12 @@ function mysite_register_video_thumb() {
 	add_shortcode( 'mysite_video_thumb', 'mysite_video_thumb' );
 }
 
+/**
+ * Turns the shortcode into a video's thumbnail.
+ *
+ * @link https://vumbnail.com/docs/wordpress/ Docs
+ * @link https://vumbnail.com/embed-builder/ Build a new one
+ */
 function mysite_video_thumb( $atts ) {
 	$atts = shortcode_atts(
 		array(

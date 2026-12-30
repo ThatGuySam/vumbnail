@@ -1,4 +1,10 @@
 <?php
+/**
+ * Saves a video's picture to the media folder.
+ *
+ * @link https://vumbnail.com/docs/link-previews-and-servers/?lang=php Docs
+ * @link https://vumbnail.com/embed-builder/ Build a new one
+ */
 function mysite_save_video_thumbnail( $id ) {
 	$reply = wp_safe_remote_get( esc_url_raw( 'https://vumbnail.com/' . $id . '.jpg' ) );
 	if ( is_wp_error( $reply ) || 200 !== wp_remote_retrieve_response_code( $reply ) ) {

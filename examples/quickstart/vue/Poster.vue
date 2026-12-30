@@ -1,3 +1,9 @@
+<!--
+  Shows a video's still picture.
+
+  Docs: https://vumbnail.com/docs/quickstart/?lang=vue
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
 <template>
   <picture>
     <source

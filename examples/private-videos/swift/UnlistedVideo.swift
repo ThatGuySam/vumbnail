@@ -1,5 +1,9 @@
 import SwiftUI
 
+/// Shows an unlisted video's poster and its player.
+///
+/// - [Docs](https://vumbnail.com/docs/private-videos/?lang=swift)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct UnlistedVideo: View {
     // Share link: https://vimeo.com/VIDEO_ID/HASH
     private let id = "VIDEO_ID"

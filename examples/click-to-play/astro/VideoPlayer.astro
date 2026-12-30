@@ -1,6 +1,14 @@
 ---
+/**
+ * Shows a video's poster and loads the player only when someone presses play.
+ *
+ * @see {@link https://vumbnail.com/docs/click-to-play/?lang=astro Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 interface Props {
+  /** The Vimeo video id. */
   id: string;
+  /** The video's title, for screen readers. */
   title: string;
 }
 const { id, title } = Astro.props;

@@ -4,6 +4,12 @@ import { Button, Image, Linking, View } from "react-native";
 const id = "VIDEO_ID";
 const hash = "HASH";
 
+/**
+ * Shows an unlisted video's poster and its player.
+ *
+ * @see {@link https://vumbnail.com/docs/private-videos/?lang=native Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function UnlistedVideo() {
   return (
     <View>

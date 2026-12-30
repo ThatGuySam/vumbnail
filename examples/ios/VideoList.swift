@@ -1,5 +1,9 @@
 import SwiftUI
 
+/// A list that shows two thumbnails.
+///
+/// - [Docs](https://vumbnail.com/docs/ios/)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct VideoList: View {
     var body: some View {
         ScrollView {

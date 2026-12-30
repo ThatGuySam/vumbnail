@@ -1,4 +1,10 @@
-// React 19 moves these into the page's head.
+/**
+ * Adds the picture people see when they share the page. React 19 moves these
+ * tags into the head.
+ *
+ * @see {@link https://vumbnail.com/docs/link-previews-and-servers/?lang=react Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function VideoMeta({ id, title }: { id: string; title: string }) {
   return (
     <>

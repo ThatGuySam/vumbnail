@@ -1,3 +1,9 @@
+/*
+ * Lays out the grid of videos.
+ *
+ * Docs: https://vumbnail.com/docs/page-of-videos/?lang=php
+ * Build a new one: https://vumbnail.com/embed-builder/
+ */
 .mysite-videos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));

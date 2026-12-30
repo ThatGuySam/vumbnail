@@ -1,3 +1,9 @@
+/**
+ * Every kind of picture address, one of each.
+ *
+ * - [Docs](https://vumbnail.com/docs/addresses/?lang=kotlin)
+ * - [Build a new one](https://vumbnail.com/embed-builder/)
+ */
 object Addresses {
     // Vimeo, 640 by 360
     const val VIMEO = "https://vumbnail.com/466491.jpg"

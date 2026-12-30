@@ -1,3 +1,9 @@
+/**
+ * Every kind of picture address, one of each.
+ *
+ * @see {@link https://vumbnail.com/docs/addresses/?lang=react Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function Addresses() {
   return (
     <>

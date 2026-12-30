@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+/// Shows a video's still picture.
+///
+/// See also:
+///
+///  * [Docs](https://vumbnail.com/docs/quickstart/?lang=flutter)
+///  * [Build a new one](https://vumbnail.com/embed-builder/)
 class Poster extends StatelessWidget {
   const Poster({super.key});
 

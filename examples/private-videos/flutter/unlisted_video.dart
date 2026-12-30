@@ -5,6 +5,12 @@ import 'package:url_launcher/url_launcher.dart';
 const _id = 'VIDEO_ID';
 const _hash = 'HASH';
 
+/// Shows an unlisted video's poster and its player.
+///
+/// See also:
+///
+///  * [Docs](https://vumbnail.com/docs/private-videos/?lang=flutter)
+///  * [Build a new one](https://vumbnail.com/embed-builder/)
 class UnlistedVideo extends StatelessWidget {
   const UnlistedVideo({super.key});
 

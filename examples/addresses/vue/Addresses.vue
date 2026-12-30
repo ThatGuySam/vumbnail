@@ -1,3 +1,9 @@
+<!--
+  Every kind of picture address, one of each.
+
+  Docs: https://vumbnail.com/docs/addresses/?lang=vue
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
 <template>
   <!-- Vimeo, 640 by 360 -->
   <img src="https://vumbnail.com/466491.jpg"

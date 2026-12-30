@@ -1,7 +1,13 @@
 import SwiftUI
 
+/// Shows a video's thumbnail in a 16:9 box.
+///
+/// - [Docs](https://vumbnail.com/docs/ios/)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct VideoThumb: View {
+    /// The Vimeo or YouTube video id.
     let id: String
+    /// The video's title, for screen readers.
     let title: String
 
     var body: some View {

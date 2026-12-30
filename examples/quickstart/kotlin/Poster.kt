@@ -6,6 +6,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 
+/**
+ * Shows a video's still picture.
+ *
+ * - [Docs](https://vumbnail.com/docs/quickstart/?lang=kotlin)
+ * - [Build a new one](https://vumbnail.com/embed-builder/)
+ */
 @Composable
 fun Poster() {
     BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {

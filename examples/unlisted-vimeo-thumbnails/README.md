@@ -1,97 +1,72 @@
-<!-- Syntax Languages - https://github.com/github/linguist/blob/master/vendor/README.md -->
-# How to show Unlisted Vimeo Thumbnails with Vumbnail
+# How to show unlisted Vimeo thumbnails with Vumbnail
 
-This example shows how to get thumbnails for Unlisted Vimeo videos that require an extra secret url part.
+Get the thumbnail for an unlisted Vimeo video by adding the hash from its share link to the image address.
 
-Keep in mind that your video secret will be visible to anyone who can view you app code or see requests made.
+**[Read the full guide on vumbnail.com](https://vumbnail.com/examples/unlisted-vimeo-thumbnails/)** or [build an embed for your own video](https://vumbnail.com/embed-builder/).
 
-## URL Example
+<img src="https://vumbnail.com/692839122:3144c3edfc.jpg" alt="Small boats moored off a pebble beach" width="480">
 
-```nim
-https://vumbnail.com/692839122:3144c3edfc.jpg
-```
+## Copy this
 
-## Usage Examples
-
-<details open>
-    <summary>HTML</summary>
+From [html/unlisted.html](html/unlisted.html):
 
 ```html
-<!-- Unlisted Thumbnails Reference - https://vumbnail.com/examples/unlisted-vimeo-thumbnails -->
+<!-- Share link: https://vimeo.com/VIDEO_ID/HASH -->
+
+<!--
+  Shows an unlisted video's poster and its player.
+
+  Docs: https://vumbnail.com/examples/unlisted-vimeo-thumbnails/
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
 <img
-    srcset="
-        https://vumbnail.com/692839122:3144c3edfc_large.jpg 640w,
-        https://vumbnail.com/692839122:3144c3edfc_medium.jpg 200w,
-        https://vumbnail.com/692839122:3144c3edfc_small.jpg 100w
-    "
-    sizes="(max-width: 640px) 100vw, 640px"
-    src="https://vumbnail.com/692839122:3144c3edfc.jpg"
-/>
+  src="https://vumbnail.com/VIDEO_ID:HASH.jpg"
+  alt="Describe the video"
+  width="640"
+  height="360"
+  loading="lazy"
+>
+
+<iframe
+  src="https://player.vimeo.com/video/VIDEO_ID?h=HASH"
+  title="Describe the video"
+  width="640"
+  height="360"
+  allow="fullscreen; picture-in-picture"
+></iframe>
 ```
 
-</details>
-<details>
-    <summary>React</summary>
+## Files here
 
-```jsx
-{ /* Unlisted Thumbnails Reference - https://vumbnail.com/examples/unlisted-vimeo-thumbnails --> */ }
-    <img
-        srcSet={`
-        https://vumbnail.com/692839122:3144c3edfc_large.jpg 640w,
-        https://vumbnail.com/692839122:3144c3edfc_medium.jpg 200w,
-        https://vumbnail.com/692839122:3144c3edfc_small.jpg 100w
-    `}
-        sizes="(max-width: 640px) 100vw, 640px"
-        src="https://vumbnail.com/692839122:3144c3edfc.jpg"
-    />
-```
+| Platform | Files |
+| --- | --- |
+| [HTML](../html/README.md) | [html/unlisted.html](html/unlisted.html) |
+| [React](../react/README.md) | [react/UnlistedVideo.tsx](react/UnlistedVideo.tsx) |
+| [Next.js](../nextjs/README.md) | [nextjs/UnlistedVideo.tsx](nextjs/UnlistedVideo.tsx) |
+| [Vue](../vue/README.md) | [vue/UnlistedVideo.vue](vue/UnlistedVideo.vue) |
+| [Astro](../astro/README.md) | [astro/UnlistedVideo.astro](astro/UnlistedVideo.astro) |
+| [Swift](../ios/README.md) | [swift/UnlistedVideo.swift](swift/UnlistedVideo.swift) |
+| [Kotlin](../android/README.md) | [kotlin/UnlistedVideo.kt](kotlin/UnlistedVideo.kt) |
+| [Flutter](../flutter/README.md) | [flutter/unlisted_video.dart](flutter/unlisted_video.dart) |
+| [React Native](../react-native/README.md) | [react-native/UnlistedVideo.tsx](react-native/UnlistedVideo.tsx) |
+| [WordPress](../wordpress/README.md) | [wordpress/custom-html-block.html](wordpress/custom-html-block.html) |
+| [Shopify](../shopify/README.md) | [shopify/custom-liquid-block.liquid](shopify/custom-liquid-block.liquid) |
 
-</details>
-<details>
-    <summary>React Native</summary>
+## What the guide covers
 
-```javascript
-// Unlisted Thumbnails Reference - https://vumbnail.com/examples/unlisted-vimeo-thumbnails
-import * as React from 'react'
-import { Image } from 'react-native'
+- [Copy both parts of the share link](https://vumbnail.com/examples/unlisted-vimeo-thumbnails/#hash)
+- [Join them with a colon](https://vumbnail.com/examples/unlisted-vimeo-thumbnails/#address)
+- [Give the player the hash too](https://vumbnail.com/examples/unlisted-vimeo-thumbnails/#player)
+- [Know that the hash is visible](https://vumbnail.com/examples/unlisted-vimeo-thumbnails/#public)
 
-export default () => (
-    <Image
-        style={{ width: 320, height: 180 }}
-        source={{
-            uri: 'https://vumbnail.com/692839122:3144c3edfc.jpg',
-        }}
-    />
-)
-```
+## What goes wrong
 
-</details>
-<details>
-    <summary>Swift</summary>
+- **You see the black picture.** The hash is missing or in the wrong place. `VIDEO_ID.jpg?h=HASH` does not work. Use the colon.
 
-```swift
-// Unlisted Thumbnails Reference - https://vumbnail.com/examples/unlisted-vimeo-thumbnails
-let url = URL(string: 'https://vumbnail.com/692839122:3144c3edfc.jpg')
+## Where next
 
-DispatchQueue.global().async {
-    let data = try? Data(contentsOf: url!)
-    DispatchQueue.main.async {
-        imageView.image = UIImage(data: data!)
-    }
-}
-```
-
-</details>
-<details>
-    <summary>Flutter</summary>
-
-```dart
-// Unlisted Thumbnails Reference - https://vumbnail.com/examples/unlisted-vimeo-thumbnails
-Image.network(
-    'https://vumbnail.com/692839122:3144c3edfc.jpg',
-)
-```
-
-</details>
-
-If you need help reach out in on [GitHub](https://github.com/ThatGuySam/vumbnail/discussions).
+- Next example: [Image transforms](../image-transforms/README.md)
+- [All examples](../README.md)
+- [About this repository](../../README.md)
+- [Vumbnail docs](https://vumbnail.com/docs/)
+- [Ask a question](https://github.com/ThatGuySam/vumbnail/discussions)

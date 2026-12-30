@@ -3,6 +3,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 typedef Video = ({String id, String title, String link});
 
+/// Shows a grid of videos. Each picture opens its video.
+///
+/// See also:
+///
+///  * [Docs](https://vumbnail.com/docs/page-of-videos/?lang=flutter)
+///  * [Build a new one](https://vumbnail.com/embed-builder/)
 class VideoGrid extends StatelessWidget {
   const VideoGrid({super.key, required this.videos});
 

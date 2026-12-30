@@ -1,6 +1,10 @@
 import SwiftUI
 import WebKit
 
+/// Shows a video's poster and loads the player only when someone presses play.
+///
+/// - [Docs](https://vumbnail.com/docs/click-to-play/?lang=swift)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct ClickToPlay: View {
     let id: String
     let title: String

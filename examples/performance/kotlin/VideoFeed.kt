@@ -11,6 +11,12 @@ import coil3.compose.AsyncImage
 
 data class Video(val id: String, val title: String)
 
+/**
+ * Lists videos. The first picture loads at once and the rest wait.
+ *
+ * - [Docs](https://vumbnail.com/docs/performance/?lang=kotlin)
+ * - [Build a new one](https://vumbnail.com/embed-builder/)
+ */
 @Composable
 fun VideoFeed(top: Video, videos: List<Video>) {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {

@@ -19,6 +19,12 @@ import coil3.compose.AsyncImage
 
 private const val FILE = "https://example.com/films/caminandes-3.mp4"
 
+/**
+ * Plays your own video file, with a poster from Vumbnail.
+ *
+ * - [Docs](https://vumbnail.com/docs/video-poster/?lang=kotlin)
+ * - [Build a new one](https://vumbnail.com/embed-builder/)
+ */
 @Composable
 fun Film() {
     var started by rememberSaveable { mutableStateOf(false) }

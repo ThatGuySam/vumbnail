@@ -1,6 +1,10 @@
 import AVKit
 import SwiftUI
 
+/// Plays your own video file, with a poster from Vumbnail.
+///
+/// - [Docs](https://vumbnail.com/docs/video-poster/?lang=swift)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct Film: View {
     private let file = URL(string: "https://example.com/films/caminandes-3.mp4")!
     @State private var player: AVPlayer?

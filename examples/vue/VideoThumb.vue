@@ -1,5 +1,16 @@
 <script setup lang="ts">
-defineProps<{ id: string; title: string }>();
+/**
+ * Shows a video's thumbnail in a 16:9 box.
+ *
+ * @see {@link https://vumbnail.com/docs/vue/ Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
+defineProps<{
+  /** The Vimeo or YouTube video id. */
+  id: string;
+  /** The video's title, for screen readers. */
+  title: string;
+}>();
 </script>
 
 <template>

@@ -1,0 +1,23 @@
+{% comment %} Share link: https://vimeo.com/VIDEO_ID/HASH {% endcomment %}
+
+{% comment %}
+  Shows an unlisted video's poster and its player.
+
+  Docs: https://vumbnail.com/examples/unlisted-vimeo-thumbnails/?lang=liquid
+  Build a new one: https://vumbnail.com/embed-builder/
+{% endcomment %}
+<img
+  src="https://vumbnail.com/VIDEO_ID:HASH.jpg"
+  alt="Describe the video"
+  width="640"
+  height="360"
+  loading="lazy"
+>
+
+<iframe
+  src="https://player.vimeo.com/video/VIDEO_ID?h=HASH"
+  title="Describe the video"
+  width="640"
+  height="360"
+  allow="fullscreen; picture-in-picture"
+></iframe>

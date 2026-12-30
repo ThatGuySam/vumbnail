@@ -9,6 +9,12 @@ import coil3.compose.AsyncImage
 private const val ID = "VIDEO_ID"
 private const val HASH = "HASH"
 
+/**
+ * Shows an unlisted video's poster and its player.
+ *
+ * - [Docs](https://vumbnail.com/docs/private-videos/?lang=kotlin)
+ * - [Build a new one](https://vumbnail.com/embed-builder/)
+ */
 @Composable
 fun UnlistedVideo() {
     val browser = LocalUriHandler.current

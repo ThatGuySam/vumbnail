@@ -6,6 +6,10 @@ struct Video: Identifiable {
     let link: URL
 }
 
+/// Shows a grid of videos. Each picture opens its video.
+///
+/// - [Docs](https://vumbnail.com/docs/page-of-videos/?lang=swift)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct VideoGrid: View {
     let videos: [Video]
     private let columns = [GridItem(.adaptive(minimum: 240), spacing: 16)]

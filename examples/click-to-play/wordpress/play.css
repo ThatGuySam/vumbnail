@@ -1,3 +1,9 @@
+/*
+ * Puts the play mark in the middle of the poster.
+ *
+ * Docs: https://vumbnail.com/docs/click-to-play/?lang=php
+ * Build a new one: https://vumbnail.com/embed-builder/
+ */
 .play {
   display: inline-grid;
   padding: 0;

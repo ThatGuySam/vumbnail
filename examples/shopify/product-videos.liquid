@@ -1,3 +1,9 @@
+{% comment %}
+  Shows a thumbnail for each of a product's videos.
+
+  Docs: https://vumbnail.com/docs/shopify/
+  Build a new one: https://vumbnail.com/embed-builder/
+{% endcomment %}
 {% assign videos = product.media | where: 'media_type', 'external_video' %}
 {% for video in videos %}
   <img

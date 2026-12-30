@@ -1,7 +1,10 @@
 <?php
 /**
- * A grid of videos for a theme.
- * Show it with get_template_part( 'template-parts/video-grid' ).
+ * Shows a grid of videos. Each picture opens its video. Load it with
+ * get_template_part( 'template-parts/video-grid' ).
+ *
+ * @link https://vumbnail.com/docs/page-of-videos/?lang=php Docs
+ * @link https://vumbnail.com/embed-builder/ Build a new one
  */
 
 defined( 'ABSPATH' ) || exit;

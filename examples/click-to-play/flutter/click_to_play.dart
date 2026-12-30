@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+/// Shows a video's poster and loads the player only when someone presses play.
+///
+/// See also:
+///
+///  * [Docs](https://vumbnail.com/docs/click-to-play/?lang=flutter)
+///  * [Build a new one](https://vumbnail.com/embed-builder/)
 class ClickToPlay extends StatefulWidget {
   const ClickToPlay({super.key, required this.id, required this.title});
 

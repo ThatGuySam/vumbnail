@@ -1,3 +1,11 @@
+/// Every kind of picture address, one of each.
+///
+/// See also:
+///
+///  * [Docs](https://vumbnail.com/docs/addresses/?lang=flutter)
+///  * [Build a new one](https://vumbnail.com/embed-builder/)
+library;
+
 // Vimeo, 640 by 360
 const vimeo = 'https://vumbnail.com/466491.jpg';
 

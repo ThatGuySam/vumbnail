@@ -1,5 +1,5 @@
 {
-    "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':!examples' ':!README.md' ':!*vercel.json' || exit 1",
+    "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':!examples' ':!*.md' ':!*vercel.json' || exit 1",
     "github": {
         "silent": true
     },

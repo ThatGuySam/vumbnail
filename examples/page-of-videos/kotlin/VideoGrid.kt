@@ -14,6 +14,12 @@ import coil3.compose.AsyncImage
 
 data class Video(val id: String, val title: String, val link: String)
 
+/**
+ * Shows a grid of videos. Each picture opens its video.
+ *
+ * - [Docs](https://vumbnail.com/docs/page-of-videos/?lang=kotlin)
+ * - [Build a new one](https://vumbnail.com/embed-builder/)
+ */
 @Composable
 fun VideoGrid(videos: List<Video>) {
     val browser = LocalUriHandler.current

@@ -1,3 +1,9 @@
+<!--
+  Lists videos. The first picture loads at once and the rest wait.
+
+  Docs: https://vumbnail.com/docs/performance/?lang=vue
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
 <template>
   <!-- Top of the page -->
   <img

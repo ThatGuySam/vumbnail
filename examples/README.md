@@ -56,4 +56,8 @@ Every folder has a README with the code, its files and a link to the full guide 
 
 [Open an issue](https://github.com/ThatGuySam/vumbnail/issues). Please do not edit these files here. A script writes them from the docs, so the next update would undo your change.
 
+## Licence
+
+You can use the code in this folder under the [MIT licence](LICENSE). It does not cover the Vumbnail name and logo, or the videos and pictures shown, which belong to their owners.
+
 [Back to the repository README](../README.md)

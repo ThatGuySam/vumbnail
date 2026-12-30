@@ -102,4 +102,8 @@ Then open `http://localhost:4321`. This runs the website only. The [api README](
 - [Ask a question or share what you made](https://github.com/ThatGuySam/vumbnail/discussions)
 - [Report a bug or a mistake in an example](https://github.com/ThatGuySam/vumbnail/issues)
 
+## Licence
+
+The code in [examples](examples/README.md) is free to use under the [MIT licence](examples/LICENSE). The rest of this repository is here to read, with all rights reserved. The Vumbnail name and logo are not covered.
+
 Made by [Sam Carlton](https://github.com/ThatGuySam).

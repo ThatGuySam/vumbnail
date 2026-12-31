@@ -136,7 +136,7 @@ pnpm install
 pnpm dev
 ```
 
-Then open `http://localhost:4321`. This runs the website only. The [api README](api/README.md) covers the server and its settings. New deploys to Vercel were failing as of December 2026, so there is no deploy button for now.
+Then open `http://localhost:4321`. This runs the website only. The [api README](api/README.md) covers the server and its settings. Pushes to this repository do not deploy anywhere. The `git.deploymentEnabled` setting in each `vercel.json` turns that off.
 
 </details>
 

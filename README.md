@@ -8,7 +8,7 @@ No account. No key. No script.
 
 [Examples](examples/README.md) · [Docs](https://vumbnail.com/docs/) · [Embed builder](https://vumbnail.com/embed-builder/) · [Pricing](https://vumbnail.com/pricing/) · [Get help](https://github.com/ThatGuySam/vumbnail/discussions)
 
-<a href="https://vumbnail.com/"><img src="https://animated-beta.vumbnail.com/demo.gif" alt="Links from Vimeo, YouTube, Google Drive and Dropbox are pasted one after another. Each time, the video id in the neon address changes and the big window plays a moving thumbnail." width="800"></a>
+<a href="https://vumbnail.com/"><img src="https://animated-beta.vumbnail.com/demo.gif?v=2" alt="Links from Vimeo, YouTube, Google Drive and Dropbox are pasted one after another. Each time, the video id in the neon address changes and the big window plays a moving thumbnail." width="800"></a>
 
 <sub>Still thumbnails work today for Vimeo and YouTube. Moving ones, and Google Drive and Dropbox links, are in private beta.</sub>
 

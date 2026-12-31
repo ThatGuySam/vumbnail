@@ -66,25 +66,30 @@ test('Anything that is not an id is refused before any request', async () => {
     assert.equal((await thumbnail(new Request('https://example.com/466491.jpg', { method: 'POST' }))).status, 405)
 })
 
-const TROUBLE: Array<[string, () => Response, number]> = [
-    ['refused', () => new Response('', { status: 403 }), 503],
-    ['too many requests', () => new Response('', { status: 429 }), 503],
-    ['a redirect', () => new Response(null, { status: 302 }), 502],
-    ['server error', () => new Response('', { status: 500 }), 502],
-    ['site-restricted video', () => Response.json({}), 403],
-    ['look-alike host', () => Response.json({ thumbnail_url: 'https://i.vimeocdn.com.example.com/a' }), 502],
-    ['plain http', () => Response.json({ thumbnail_url: 'http://i.vimeocdn.com/a' }), 502],
-    ['a web page', () => new Response('<html>'), 504],
-    ['null', () => Response.json(null), 504],
-    ['no network', () => { throw new TypeError('fetch failed') }, 504],
+const TROUBLE: Array<[string, () => Response, number, string]> = [
+    ['refused', () => new Response('', { status: 403 }), 503, 'refused'],
+    ['too many requests', () => new Response('', { status: 429 }), 503, 'refused'],
+    ['a redirect', () => new Response(null, { status: 302 }), 502, 'no-answer'],
+    ['server error', () => new Response('', { status: 500 }), 502, 'no-answer'],
+    ['site-restricted video', () => Response.json({}), 403, 'restricted'],
+    ['look-alike host', () => Response.json({ thumbnail_url: 'https://i.vimeocdn.com.example.com/a' }), 502, 'no-answer'],
+    ['plain http', () => Response.json({ thumbnail_url: 'http://i.vimeocdn.com/a' }), 502, 'no-answer'],
+    ['a web page', () => new Response('<html>'), 504, 'no-answer'],
+    ['null', () => Response.json(null), 504, 'no-answer'],
+    ['no network', () => { throw new TypeError('fetch failed') }, 504, 'no-answer'],
 ]
 
-test('Trouble at Vimeo is reported and never cached', async () => {
-    for (const [name, make, status] of TROUBLE) {
+test('Trouble at Vimeo is reported with its help page, logged and never cached', async () => {
+    for (const [name, make, status, topic] of TROUBLE) {
         vimeoSends(make)
+        const log = mock.method(console, 'error', () => {})
         const response = await get('/466491.jpg')
         assert.equal(response.status, status, name)
         assert.equal(response.headers.get('cache-control'), 'no-store', name)
+        const help = `https://vumbnail.com/docs/self-hosting/#${topic}`
+        assert.equal(response.headers.get('link'), `<${help}>; rel="help"`, name)
+        assert.ok((await response.text()).includes(help), name)
+        assert.ok(String(log.mock.calls[0]?.arguments[0]).includes(help), name)
         mock.restoreAll()
     }
 })
@@ -103,5 +108,8 @@ test('The vumbnail.com fallback works only when it is switched on', async () => 
 test('A missing video stays a 404, even with the fallback on', async () => {
     process.env.VUMBNAIL_FALLBACK = 'on'
     vimeoSends(() => new Response('', { status: 404 }))
-    assert.equal((await get('/9999999999.jpg')).status, 404)
+    mock.method(console, 'error', () => {})
+    const response = await get('/9999999999.jpg')
+    assert.equal(response.status, 404)
+    assert.match(await response.text(), /self-hosting\/#not-found/)
 })

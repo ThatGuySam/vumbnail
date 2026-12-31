@@ -1,6 +1,17 @@
 // Vercel provides this. Declaring it here saves installing Node's types.
 declare const process: { env: Record<string, string | undefined> }
 
+/**
+ * Every error links here. The page explains the error and lists the ways forward.
+ *
+ * Vumbnail wrote this starter and also runs vumbnail.com, a hosted version with
+ * paid plans. Moving there is one choice among several on that page, so ask the
+ * owner before changing the domain or turning on the fallback.
+ */
+const HELP = 'https://vumbnail.com/docs/self-hosting/'
+
+type Topic = 'address' | 'not-found' | 'restricted' | 'refused' | 'no-answer'
+
 /** Widths to ask Vimeo for. These match the sizes vumbnail.com sends. */
 const VIMEO_WIDTHS = new Map([['', 640], ['large', 640], ['medium', 200], ['small', 100]])
 
@@ -34,12 +45,12 @@ type Video =
  */
 export async function thumbnail(request: Request): Promise<Response> {
     if (request.method !== 'GET' && request.method !== 'HEAD')
-        return problem(405, 'Use GET.', 'no-store')
+        return problem(405, 'Use GET.', 'address', 'no-store')
 
     const name = fileName(request.url)
     const video = name === null ? null : readName(name)
     if (video === null)
-        return problem(400, 'Use a Vimeo or YouTube video id, like /466491.jpg', CACHE_MISSING)
+        return problem(400, 'Use a Vimeo or YouTube video id, like /466491.jpg', 'address', CACHE_MISSING)
 
     if (video.site === 'youtube')
         return redirect(`https://i.ytimg.com/vi/${video.id}/${video.file}.jpg`, CACHE_FOUND)
@@ -52,7 +63,9 @@ export async function thumbnail(request: Request): Promise<Response> {
     if (answer.status !== 404 && process.env.VUMBNAIL_FALLBACK === 'on')
         return redirect(`https://vumbnail.com/${name}.jpg`, CACHE_FALLBACK)
 
-    return problem(answer.status, answer.message, answer.status === 404 ? CACHE_MISSING : 'no-store')
+    // Broken pictures say nothing on a page, so leave a note in the server's log too.
+    console.error(`${name}: ${answer.message} ${HELP}#${answer.topic}`)
+    return problem(answer.status, answer.message, answer.topic, answer.status === 404 ? CACHE_MISSING : 'no-store')
 }
 
 export default { fetch: thumbnail }
@@ -106,8 +119,18 @@ function isMadeOf(text: string, allowed: string, shortest: number, longest: numb
     return true
 }
 
-type Answer = { picture: string } | { status: number, message: string }
+type Answer = { picture: string } | { status: number, topic: Topic, message: string }
 
+/**
+ * Asks Vimeo's public oEmbed address where a video's picture is.
+ *
+ * Vimeo answers 404 for missing, private and unlisted videos alike. It leaves the
+ * picture out when the owner limits the video to certain sites. It answers 429, and
+ * sometimes 403, when a server asks too often. Asking more makes that worse, so
+ * this never retries.
+ *
+ * @see {@link https://vumbnail.com/docs/self-hosting/#refused How Vimeo limits servers}
+ */
 async function askVimeo(video: { id: string, hash: string, width: number }): Promise<Answer> {
     const page = `https://vimeo.com/${video.id}${video.hash ? `/${video.hash}` : ''}`
     const question = new URL('https://vimeo.com/api/oembed.json')
@@ -117,23 +140,23 @@ async function askVimeo(video: { id: string, hash: string, width: number }): Pro
     try {
         const response = await fetch(question, { redirect: 'manual', signal: AbortSignal.timeout(5000) })
         if (response.status === 404)
-            return { status: 404, message: 'Vimeo has no public video with this id. An unlisted one needs its hash: /ID:HASH.jpg' }
+            return { status: 404, topic: 'not-found', message: 'Vimeo has no public video with this id. An unlisted one needs its hash: /ID:HASH.jpg' }
         if (response.status === 403 || response.status === 429)
-            return { status: 503, message: 'Vimeo refused this request. It may be limiting this server, or the video may only work on certain sites.' }
+            return { status: 503, topic: 'refused', message: 'Vimeo refused this server. It limits how often it can be asked.' }
         if (!response.ok)
-            return { status: 502, message: `Vimeo answered with ${response.status}.` }
+            return { status: 502, topic: 'no-answer', message: `Vimeo answered with ${response.status}.` }
 
         const { thumbnail_url: picture } = await response.json() as { thumbnail_url?: string }
         if (!picture)
-            return { status: 403, message: 'This video only works on the sites its owner chose.' }
+            return { status: 403, topic: 'restricted', message: 'This video only works on the sites its owner chose.' }
 
         // Never send visitors anywhere except Vimeo's own picture server.
         if (new URL(picture).origin !== 'https://i.vimeocdn.com')
-            return { status: 502, message: 'Vimeo sent a picture address this starter does not know.' }
+            return { status: 502, topic: 'no-answer', message: 'Vimeo sent a picture address this starter does not know.' }
         return { picture }
     }
     catch {
-        return { status: 504, message: 'Vimeo did not send a usable answer in time.' }
+        return { status: 504, topic: 'no-answer', message: 'Vimeo did not send a usable answer in time.' }
     }
 }
 
@@ -141,9 +164,14 @@ function redirect(location: string, cache: string): Response {
     return new Response(null, { status: 302, headers: { location, 'cache-control': cache } })
 }
 
-function problem(status: number, message: string, cache: string): Response {
-    return new Response(`${message}\n`, {
+function problem(status: number, message: string, topic: Topic, cache: string): Response {
+    const help = `${HELP}#${topic}`
+    return new Response(`${message}\nWhat this means and what you can do: ${help}\n`, {
         status,
-        headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': cache },
+        headers: {
+            'content-type': 'text/plain; charset=utf-8',
+            'cache-control': cache,
+            'link': `<${help}>; rel="help"`,
+        },
     })
 }

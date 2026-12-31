@@ -33,6 +33,8 @@ There is nothing to set up: no key, no database and no packages to update. When 
 
 [One file](api/thumbnail.ts) does the work. It finds where Vimeo or YouTube keeps the picture and sends the browser there. It never stores or copies the picture. Vercel remembers each answer for a day, so Vimeo is not asked on every visit.
 
+When something goes wrong, the reply says what happened and links to [a page that explains it](https://vumbnail.com/docs/self-hosting/). You can read it by opening the picture's address in a new tab.
+
 It accepts a video id and never a link. That stops other people using your server to fetch things from elsewhere.
 
 ## When you hit a limit
@@ -41,7 +43,7 @@ This starter has no limits of its own. The two you can meet belong to Vimeo and 
 
 | What you see | Why | What to do |
 | --- | --- | --- |
-| Vimeo pictures fail with a 503, YouTube still works | Vimeo is refusing your server, often because it asked too much | Wait, or turn on the fallback below |
+| Vimeo pictures fail with a 503, YouTube still works | Vimeo is refusing your server, often because it asked too much | Wait, or pick from [all your choices](https://vumbnail.com/docs/self-hosting/#choices) |
 | Nothing loads at all | You used up your [Vercel plan](https://vercel.com/docs/limits) for the month | Upgrade Vercel, or switch to vumbnail.com |
 | Your site earns money | Vercel's free plan is for [personal, non-commercial use](https://vercel.com/docs/limits/fair-use-guidelines) | Use a paid Vercel plan, or switch to vumbnail.com |
 
@@ -78,6 +80,29 @@ When Vimeo will not answer, your server then sends the browser to the same pictu
 | Watermark | Never | Can appear without a paid plan |
 | When Vimeo refuses | The picture fails, unless the fallback is on | Has other ways to find it |
 | Playlists and whole links in the address | No | [Yes](https://vumbnail.com/docs/addresses/) |
+
+## Questions
+
+**Why is my picture broken?**
+Open its address in a new tab. The message there names the cause.
+
+**Why does Vimeo refuse my server when my site is small?**
+Vimeo limits how often a server can ask it. Your host may share its addresses between many projects, so others can use up that limit. [How Vimeo limits servers](https://vumbnail.com/docs/self-hosting/#refused)
+
+**Why does an unlisted video give a 404?**
+Vimeo hides unlisted videos unless you send the hash from the share link. Use `/VIDEO_ID:HASH.jpg`.
+
+**Can it show private videos?**
+No, and neither can vumbnail.com. Ask the owner for a picture.
+
+**Do I have to use vumbnail.com?**
+No. The starter works without it and only contacts it if you turn the fallback on. You can also save the pictures yourself, or use Vimeo's API with your own token.
+
+**Who makes this?**
+Vumbnail. We also sell a hosted version, which is why it appears in the choices here.
+
+**Can my coding agent help?**
+Yes. [AGENTS.md](AGENTS.md) tells it how to find the cause of an error and to ask you before moving anything to vumbnail.com.
 
 ## Change it
 

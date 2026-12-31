@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your thumbnail server</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#c9ced8, #3a4354); --quiet: light-dark(#4d5769, #aab4c5) }
+  * { box-sizing: border-box }
+  body { font: 1rem/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem; background: light-dark(#fff, #10151f); color: light-dark(#141a26, #eef1f6) }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .5rem }
+  p { margin: 0 0 1.25rem }
+  label { display: block; font-weight: 600; margin-bottom: .4rem }
+  input { width: 100%; font: inherit; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 1.25rem 0; border-radius: 14px; background: light-dark(#e8ebf0, #1c2431) }
+  img[hidden] { display: none }
+  pre { margin: 0 0 .75rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem }
+  button { font: inherit; font-weight: 600; padding: .6rem 1.1rem; border: 0; border-radius: 10px; background: light-dark(#141a26, #eef1f6); color: light-dark(#fff, #10151f); cursor: pointer }
+  :focus-visible { outline: 3px solid #4c8dff; outline-offset: 2px }
+  footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--quiet); font-size: .9375rem }
+  a { color: inherit }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your thumbnail server is running</h1>
+  <p>Paste a Vimeo or YouTube link to get its picture.</p>
+  <label for="link">Video link</label>
+  <input id="link" type="url" value="https://vimeo.com/466491" autocomplete="off" spellcheck="false">
+  <p id="status" role="status"></p>
+  <img id="picture" alt="Thumbnail for the video you pasted" hidden>
+  <pre><code id="code"></code></pre>
+  <button id="copy" type="button">Copy HTML</button>
+</main>
+<footer>
+  <p>Outgrowing this server, or tired of running it? The same addresses work on <a href="https://vumbnail.com/">vumbnail.com</a>. Change the domain and keep the rest. <a href="https://github.com/ThatGuySam/vumbnail/tree/main/starter#when-you-hit-a-limit">How to switch</a></p>
+</footer>
+<script type="module">
+  const [link, status, picture, code, copy] = ['link', 'status', 'picture', 'code', 'copy'].map(id => document.getElementById(id))
+
+  /** Reads the id from a pasted link. The server checks it again. */
+  function readLink(text) {
+    let url
+    try { url = new URL(text.trim()) }
+    catch { return null }
+    const host = url.hostname.replace('www.', '').replace('m.youtube', 'youtube')
+    const parts = url.pathname.split('/').filter(Boolean)
+    if (host === 'youtu.be') return parts[0] ?? null
+    if (host === 'youtube.com') return url.searchParams.get('v') ?? parts[1] ?? null
+    if (host !== 'vimeo.com' && host !== 'player.vimeo.com') return null
+    const at = parts.findIndex(part => Number(part) > 0)
+    if (at === -1) return null
+    const hash = parts[at + 1] ?? url.searchParams.get('h')
+    return hash ? `${parts[at]}:${hash}` : parts[at]
+  }
+
+  function show() {
+    const id = readLink(link.value)
+    copy.disabled = !id
+    status.textContent = id ? '' : 'Paste a full link, like https://vimeo.com/466491'
+    if (!id) {
+      picture.hidden = true
+      code.textContent = ''
+      return
+    }
+    const address = `${location.origin}/${id}.jpg`
+    picture.hidden = false
+    picture.src = address
+    code.textContent = `<img\n  src="${address}"\n  alt="Describe the video"\n  width="640"\n  height="360"\n>`
+  }
+
+  picture.addEventListener('error', async () => {
+    const failed = picture.src
+    picture.hidden = true
+    const answer = await fetch(failed, { redirect: 'manual' }).catch(() => null)
+    if (failed !== picture.src) return
+    status.textContent = answer?.status >= 400 ? await answer.text() : 'The picture did not load.'
+  })
+  link.addEventListener('input', show)
+  copy.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(code.textContent)
+    copy.textContent = 'Copied'
+    setTimeout(() => { copy.textContent = 'Copy HTML' }, 1500)
+  })
+  show()
+</script>
+</body>
+</html>

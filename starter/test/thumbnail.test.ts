@@ -32,7 +32,7 @@ test('Vimeo ids redirect to Vimeo\'s picture, at the size asked for', async () =
 
 test('An unlisted video sends its hash to Vimeo', async () => {
     const vimeo = vimeoSends(() => Response.json({ thumbnail_url: PICTURE }))
-    for (const path of ['/692839122:3144c3edfc.jpg', '/692839122%3A3144c3edfc.jpg']) {
+    for (const path of ['/692839122:3144c3edfc.jpg', '/692839122%3A3144c3edfc.jpg', '/api/thumbnail?file=692839122:3144c3edfc.jpg']) {
         assert.equal((await get(path)).status, 302)
         const asked = vimeo.mock.calls.at(-1)?.arguments[0] as URL
         assert.equal(asked.searchParams.get('url'), 'https://vimeo.com/692839122/3144c3edfc')
@@ -56,7 +56,7 @@ test('YouTube ids redirect without asking anyone', async () => {
 test('Anything that is not an id is refused before any request', async () => {
     const network = vimeoSends(() => Response.error())
     const paths = [
-        '/', '/466491', '/466491.png', '/.jpg', '/466491_giant.jpg', '/466491_toString.jpg', '/466491:xyz.jpg',
+        '/', '/466491', '/api/thumbnail', '/466491.png?file=466491.jpg', '/466491.png', '/.jpg', '/466491_giant.jpg', '/466491_toString.jpg', '/466491:xyz.jpg',
         '/466491:.jpg', '/466491:abcdef:abcdef.jpg', '/https://example.com/a.jpg', '/https%3A%2F%2Fexample.com%2Fa.jpg',
         '/..%2F466491.jpg', '/466491%0A.jpg', '/%E0%A4%A.jpg', '/Y-rmzh0PI3c_large.jpg',
     ]

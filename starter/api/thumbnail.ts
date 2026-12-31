@@ -1,12 +1,15 @@
+// Vercel provides this. Declaring it here saves installing Node's types.
+declare const process: { env: Record<string, string | undefined> }
+
 /** Widths to ask Vimeo for. These match the sizes vumbnail.com sends. */
-const VIMEO_WIDTHS: Record<string, number> = { '': 640, large: 640, medium: 200, small: 100 }
+const VIMEO_WIDTHS = new Map([['', 640], ['large', 640], ['medium', 200], ['small', 100]])
 
 /** YouTube's own file names. Not every video has a maxresdefault picture. */
-const YOUTUBE_FILES: Record<string, string> = {
-    '': 'hqdefault',
-    mqdefault: 'mqdefault',
-    maxresdefault: 'maxresdefault',
-}
+const YOUTUBE_FILES = new Map([
+    ['', 'hqdefault'],
+    ['mqdefault', 'mqdefault'],
+    ['maxresdefault', 'maxresdefault'],
+])
 
 const DIGITS = '0123456789'
 const HEX = `${DIGITS}abcdef`
@@ -56,14 +59,18 @@ export default { fetch: thumbnail }
 
 /** Returns the part before `.jpg`, or null when the address is something else. */
 function fileName(address: string): string | null {
-    let path: string
+    const url = new URL(address)
+    let file: string
     try {
-        path = decodeURIComponent(new URL(address).pathname)
+        file = decodeURIComponent(url.pathname).slice(1)
     }
     catch {
         return null
     }
-    return path.endsWith('.jpg') ? path.slice(1, -'.jpg'.length) : null
+    // vercel.json also passes the name as `?file=`, in case the path is this function's own.
+    if (file === 'api/thumbnail')
+        file = url.searchParams.get('file') ?? ''
+    return file.endsWith('.jpg') ? file.slice(0, -'.jpg'.length) : null
 }
 
 /** Reads `ID`, `ID_size` or, for unlisted Vimeo videos, `ID:HASH`. */
@@ -76,13 +83,15 @@ function readName(name: string): Video | null {
     // Vimeo goes first: `1234_medium` is also 11 characters long.
     const [id = '', hash = '', ...extra] = stem.split(':')
     const hashIsFine = stem.includes(':') ? isMadeOf(hash, HEX, 6, 20) : true
-    if (isMadeOf(id, DIGITS, 1, 10) && hashIsFine && extra.length === 0 && Object.hasOwn(VIMEO_WIDTHS, size))
-        return { site: 'vimeo', id, hash, width: VIMEO_WIDTHS[size] }
+    const width = VIMEO_WIDTHS.get(size)
+    if (isMadeOf(id, DIGITS, 1, 10) && hashIsFine && extra.length === 0 && width)
+        return { site: 'vimeo', id, hash, width }
 
     if (isMadeOf(name, YOUTUBE_ID, 11, 11))
-        return { site: 'youtube', id: name, file: YOUTUBE_FILES[''] }
-    if (isMadeOf(stem, YOUTUBE_ID, 11, 11) && Object.hasOwn(YOUTUBE_FILES, size))
-        return { site: 'youtube', id: stem, file: YOUTUBE_FILES[size] }
+        return { site: 'youtube', id: name, file: 'hqdefault' }
+    const file = YOUTUBE_FILES.get(size)
+    if (isMadeOf(stem, YOUTUBE_ID, 11, 11) && file)
+        return { site: 'youtube', id: stem, file }
 
     return null
 }

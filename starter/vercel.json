@@ -4,7 +4,7 @@
     "rewrites": [
         {
             "source": "/:file",
-            "destination": "/api/thumbnail"
+            "destination": "/api/thumbnail?file=:file"
         }
     ]
 }

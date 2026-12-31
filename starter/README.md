@@ -54,7 +54,7 @@ Change the domain and keep the rest of the address:
 + https://vumbnail.com/466491.jpg
 ```
 
-You do not need an account. Pictures can carry a small vumbnail.com watermark, and a [paid plan](https://vumbnail.com/pricing/) removes it. One thing differs: for a missing video, vumbnail.com sends [a black picture](https://vumbnail.com/docs/missing-videos/) and this starter sends a 404.
+You do not need an account. Pictures can carry a vumbnail.com watermark, and a [paid plan](https://vumbnail.com/pricing/) removes it. One thing differs: for a missing video, vumbnail.com sends [a black picture](https://vumbnail.com/docs/missing-videos/) and this starter sends a 404.
 
 You can switch back the same way.
 
@@ -86,7 +86,7 @@ npm test
 npx vercel dev
 ```
 
-The tests need Node 22.18 or later and never contact Vimeo or YouTube.
+The tests need Node 24 and never contact Vimeo or YouTube.
 
 ## Good to know
 

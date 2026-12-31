@@ -8,7 +8,9 @@ No account. No key. No script.
 
 [Examples](examples/README.md) · [Docs](https://vumbnail.com/docs/) · [Embed builder](https://vumbnail.com/embed-builder/) · [Pricing](https://vumbnail.com/pricing/) · [Get help](https://github.com/ThatGuySam/vumbnail/discussions)
 
-<a href="https://vumbnail.com/"><img src=".github/assets/demo-home.gif" alt="On vumbnail.com, someone types a Vimeo link and presses Lights on. The sign changes to vumbnail.com/238843230.jpg and that video's thumbnail fills the big window." width="800"></a>
+<a href="https://vumbnail.com/"><img src="https://animated-beta.vumbnail.com/demo.gif" alt="Links from Vimeo, YouTube, Google Drive and Dropbox are pasted one after another. Each time, the video id in the neon address changes and the big window plays a moving thumbnail." width="800"></a>
+
+<sub>Still thumbnails work today for Vimeo and YouTube. Moving ones, and Google Drive and Dropbox links, are in private beta.</sub>
 
 **[Try it with your own video](https://vumbnail.com/)**
 
@@ -19,13 +21,28 @@ No account. No key. No script.
 Take the id from the video's link. Put it after `vumbnail.com/` and add `.jpg`.
 
 ```html
-<img
-  src="https://vumbnail.com/466491.jpg"
-  alt="Drifters of the deep"
-  width="640"
-  height="360"
->
+<!--
+  Docs: https://vumbnail.com/docs/quickstart/
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
+<picture>
+  <source
+    srcset="
+      https://vumbnail.com/466491_medium.jpg 200w,
+      https://vumbnail.com/466491.jpg 640w"
+    sizes="200px"
+  >
+  <img
+    src="https://vumbnail.com/466491.jpg"
+    alt="Drifters of the deep"
+    width="200"
+    height="113"
+    style="object-fit: cover"
+  >
+</picture>
 ```
+
+Each screen gets the smallest file that still looks sharp: 6 KB on a standard screen, 33 KB on a high-resolution one. To show it bigger, change `sizes`, `width` and `height`.
 
 | Video link | Thumbnail |
 | --- | --- |
@@ -136,7 +153,7 @@ pnpm install
 pnpm dev
 ```
 
-Then open `http://localhost:4321`. This runs the website only. The [api README](api/README.md) covers the server and its settings. New deploys to Vercel were failing as of December 2026, so there is no deploy button for now.
+Then open `http://localhost:4321`. This runs the website only. The [api README](api/README.md) covers the server and its settings. Pushes to this repository do not deploy anywhere. The `git.deploymentEnabled` setting in each `vercel.json` turns that off.
 
 </details>
 
@@ -150,6 +167,6 @@ Then open `http://localhost:4321`. This runs the website only. The [api README](
 
 The code in [examples](examples/README.md) is free to use under the [MIT licence](examples/LICENSE). The rest of this repository is here to read, with all rights reserved. The Vumbnail name and logo are not covered.
 
-The demos show [The Daily Dweebs](https://vimeo.com/238843230) by Blender Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and [Cosmos Laundromat](https://www.youtube.com/watch?v=Y-rmzh0PI3c) by the Blender Foundation, [CC BY](https://creativecommons.org/licenses/by/4.0/). The other pictures are credited at the foot of [vumbnail.com](https://vumbnail.com/).
+The demos show [Drifters of the deep](https://vimeo.com/466491) by Eugenia Loli, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and three films by the Blender Foundation: [Big Buck Bunny](https://peach.blender.org/about/) and [Tears of Steel](https://mango.blender.org/sharing/), both [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and [Cosmos Laundromat](https://www.youtube.com/watch?v=Y-rmzh0PI3c), [CC BY](https://creativecommons.org/licenses/by/4.0/). The other pictures are credited at the foot of [vumbnail.com](https://vumbnail.com/).
 
 Made by [Sam Carlton](https://github.com/ThatGuySam).

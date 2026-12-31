@@ -1,6 +1,9 @@
 {
     "version": 2,
     "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':!*.md' ':!vercel.json' || exit 1",
+    "git": {
+        "deploymentEnabled": false
+    },
     "github": {
         "silent": true
     },

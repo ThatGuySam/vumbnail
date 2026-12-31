@@ -1,53 +1,87 @@
+<div align="center">
+
 # Vumbnail
 
-Turn a Vimeo or YouTube video id into its thumbnail. Put the id in an image address and you are done. There is no account and no key.
+**Turn any Vimeo or YouTube link into its thumbnail, with one image address.**
+
+No account. No key. No script.
+
+[Examples](examples/README.md) · [Docs](https://vumbnail.com/docs/) · [Embed builder](https://vumbnail.com/embed-builder/) · [Pricing](https://vumbnail.com/pricing/) · [Get help](https://github.com/ThatGuySam/vumbnail/discussions)
+
+<a href="https://vumbnail.com/"><img src=".github/assets/demo-home.gif" alt="On vumbnail.com, someone types a Vimeo link and presses Lights on. The sign changes to vumbnail.com/238843230.jpg and that video's thumbnail fills the big window." width="800"></a>
+
+**[Try it with your own video](https://vumbnail.com/)**
+
+</div>
+
+## Quick start
+
+Take the id from the video's link. Put it after `vumbnail.com/` and add `.jpg`.
 
 ```html
-<img src="https://vumbnail.com/466491.jpg" alt="Drifters of the deep" width="640" height="360">
+<img
+  src="https://vumbnail.com/466491.jpg"
+  alt="Drifters of the deep"
+  width="640"
+  height="360"
+>
 ```
 
-<img src="https://vumbnail.com/466491.jpg" alt="A pink jellyfish in deep blue water" width="480">
-
-Picture: [Drifters of the deep](https://vimeo.com/466491), Eugenia Loli, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-
-**[Try it with your own video on vumbnail.com](https://vumbnail.com/)**, or read the [docs](https://vumbnail.com/docs/).
-
-## Pick your platform
-
-Each link opens a README with code to copy.
-
-| For | Examples |
+| Video link | Thumbnail |
 | --- | --- |
-| Web | [HTML](examples/html/README.md), [React](examples/react/README.md), [Next.js](examples/nextjs/README.md), [Vue](examples/vue/README.md), [Astro](examples/astro/README.md) |
-| Apps | [SwiftUI](examples/ios/README.md), [Jetpack Compose](examples/android/README.md), [Flutter](examples/flutter/README.md), [React Native](examples/react-native/README.md) |
-| Site builders | [WordPress](examples/wordpress/README.md), [Shopify](examples/shopify/README.md), [Webflow](examples/webflow/README.md), [Squarespace](examples/squarespace/README.md) |
-| Anywhere else | [Email](examples/email/README.md), [link previews and servers](examples/link-previews-and-servers/README.md) |
+| `vimeo.com/466491` | [`/466491.jpg`](https://vumbnail.com/466491.jpg) |
+| `youtu.be/Y-rmzh0PI3c` | [`/Y-rmzh0PI3c.jpg`](https://vumbnail.com/Y-rmzh0PI3c.jpg) |
 
-Or start from what you want to build:
+## Find your code
 
-- [A page of videos](examples/page-of-videos/README.md)
-- [A picture that plays the video when clicked](examples/click-to-play/README.md)
-- [A lighter YouTube embed, for a better Lighthouse score](examples/srcdoc-iframe-for-lighthouse/README.md)
-- [A poster for a video you host](examples/video-poster/README.md)
-- [All examples](examples/README.md)
+**By platform**
 
-To skip the code, use the [embed builder](https://vumbnail.com/embed-builder/).
+| Web | Apps | Site builders |
+| --- | --- | --- |
+| [HTML](examples/html/README.md) | [SwiftUI](examples/ios/README.md) | [WordPress](examples/wordpress/README.md) |
+| [React](examples/react/README.md) | [Jetpack Compose](examples/android/README.md) | [Shopify](examples/shopify/README.md) |
+| [Next.js](examples/nextjs/README.md) | [Flutter](examples/flutter/README.md) | [Webflow](examples/webflow/README.md) |
+| [Vue](examples/vue/README.md) | [React Native](examples/react-native/README.md) | [Squarespace](examples/squarespace/README.md) |
+| [Astro](examples/astro/README.md) | | [Email](examples/email/README.md) |
 
-## Addresses and sizes
+**By what you want to build**
 
-| After `vumbnail.com/` | Picture |
+| I want to | Example |
 | --- | --- |
-| `VIMEO_ID.jpg` | 640 by 360 at most |
-| `VIMEO_ID_medium.jpg` | 200 by 150, sides cut off |
-| `VIMEO_ID_small.jpg` | 100 by 75, sides cut off |
-| `VIMEO_ID:HASH.jpg` | An [unlisted Vimeo video](examples/unlisted-vimeo-thumbnails/README.md) |
-| `YOUTUBE_ID.jpg` | 480 by 360, with black bars on wide videos |
-| `YOUTUBE_ID_mqdefault.jpg` | 320 by 180, no bars |
-| `YOUTUBE_ID_maxresdefault.jpg` | 1280 by 720, when YouTube has one |
+| Show many videos on one page | [A page of videos](examples/page-of-videos/README.md) |
+| Load the player only after a click | [Click to play](examples/click-to-play/README.md) |
+| Fix a slow YouTube embed | [Lighter YouTube embed](examples/srcdoc-iframe-for-lighthouse/README.md) |
+| Add a poster to a video I host | [Video poster](examples/video-poster/README.md) |
+| Show a picture when a link is shared | [Link previews](examples/link-previews-and-servers/README.md) |
+| Use an unlisted Vimeo video | [Unlisted Vimeo thumbnails](examples/unlisted-vimeo-thumbnails/README.md) |
+
+[See all examples](examples/README.md)
+
+## Or build it without code
+
+Paste a link in the [embed builder](https://vumbnail.com/embed-builder/), check the preview and copy the HTML.
+
+<a href="https://vumbnail.com/embed-builder/"><img src=".github/assets/demo-builder.gif" alt="In the embed builder, someone types a YouTube link. The preview changes to that video, and they press Copy HTML." width="700"></a>
+
+## Sizes
+
+Add an ending to the id to change the size. Each link opens a real one.
+
+| Vimeo | Size |
+| --- | --- |
+| [`466491.jpg`](https://vumbnail.com/466491.jpg) | 640 × 360 at most |
+| [`466491_medium.jpg`](https://vumbnail.com/466491_medium.jpg) | 200 × 150, sides cut off |
+| [`466491_small.jpg`](https://vumbnail.com/466491_small.jpg) | 100 × 75, sides cut off |
+
+| YouTube | Size |
+| --- | --- |
+| [`ID.jpg`](https://vumbnail.com/Y-rmzh0PI3c.jpg) | 480 × 360, black bars on wide videos |
+| [`ID_mqdefault.jpg`](https://vumbnail.com/Y-rmzh0PI3c_mqdefault.jpg) | 320 × 180 |
+| [`ID_maxresdefault.jpg`](https://vumbnail.com/Y-rmzh0PI3c_maxresdefault.jpg) | 1280 × 720, when YouTube has one |
 
 [Every address and size](examples/addresses/README.md) has the full list, and the ones that look right but do nothing.
 
-## Good to know first
+## Good to know
 
 - Vumbnail sends still JPEGs for Vimeo and YouTube only.
 - Private and password-protected videos do not work.
@@ -59,13 +93,19 @@ To skip the code, use the [embed builder](https://vumbnail.com/embed-builder/).
 Install the [Vumbnail skill](https://github.com/ThatGuySam/vumbnail-skills):
 
 ```sh
-npx skills add ThatGuySam/vumbnail-skills --skill vumbnail
+npx skills add \
+  ThatGuySam/vumbnail-skills \
+  --skill vumbnail
 ```
 
 Then ask for what you want:
 
 ```text
-Use Vumbnail to add a thumbnail for https://vimeo.com/466491 to this page. Link it to the video.
+Use Vumbnail to add a
+thumbnail for
+https://vimeo.com/466491
+to this page. Link it
+to the video.
 ```
 
 Agents can also read [llms.txt](https://vumbnail.com/docs/llms.txt), or [every docs page in one file](https://vumbnail.com/docs/llms-full.txt).
@@ -86,7 +126,8 @@ Agents can also read [llms.txt](https://vumbnail.com/docs/llms.txt), or [every d
 
 The examples are kept up to date with vumbnail.com. The other folders are an older version of the website and server. They are here to read and learn from, and the live service has moved on from them.
 
-### Run the older website
+<details>
+<summary>Run the older website</summary>
 
 You need Node 20 and pnpm 10.
 
@@ -97,13 +138,18 @@ pnpm dev
 
 Then open `http://localhost:4321`. This runs the website only. The [api README](api/README.md) covers the server and its settings. New deploys to Vercel were failing as of December 2026, so there is no deploy button for now.
 
+</details>
+
 ## Get help
 
 - [Ask a question or share what you made](https://github.com/ThatGuySam/vumbnail/discussions)
 - [Report a bug or a mistake in an example](https://github.com/ThatGuySam/vumbnail/issues)
+- [Suggest a change](.github/CONTRIBUTING.md)
 
 ## Licence
 
 The code in [examples](examples/README.md) is free to use under the [MIT licence](examples/LICENSE). The rest of this repository is here to read, with all rights reserved. The Vumbnail name and logo are not covered.
+
+The demos show [The Daily Dweebs](https://vimeo.com/238843230) by Blender Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and [Cosmos Laundromat](https://www.youtube.com/watch?v=Y-rmzh0PI3c) by the Blender Foundation, [CC BY](https://creativecommons.org/licenses/by/4.0/). The other pictures are credited at the foot of [vumbnail.com](https://vumbnail.com/).
 
 Made by [Sam Carlton](https://github.com/ThatGuySam).

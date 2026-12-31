@@ -1,0 +1,17 @@
+name: An example has a mistake, or one is missing
+description: Code that does not work, a broken link, or a platform we should add
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Which example or platform?
+      placeholder: examples/react/VideoThumb.tsx
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong, or what would you like?
+      description: Paste any error message, and the version of your framework if it matters.
+    validations:
+      required: true

@@ -1,6 +1,6 @@
 # The older website
 
-An Astro site with a few Vue components. It is an earlier version of [vumbnail.com](https://vumbnail.com/). Run it with `pnpm install` and `pnpm dev` from the [top of the repository](../README.md#run-the-older-website).
+An Astro site with a few Vue components. It is an earlier version of [vumbnail.com](https://vumbnail.com/). Run it with `pnpm install` and `pnpm dev` from the [top of the repository](../README.md#what-is-in-this-repository).
 
 ## Folders here
 

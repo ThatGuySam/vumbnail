@@ -1,4 +1,10 @@
 <script setup lang="ts">
+/**
+ * Shows a grid of videos. Each picture opens its video.
+ *
+ * @see {@link https://vumbnail.com/docs/page-of-videos/?lang=vue Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 const videos = [
   { id: "466491", title: "Drifters of the deep", href: "https://vimeo.com/466491" },
   { id: "Y-rmzh0PI3c", title: "Cosmos Laundromat", href: "https://www.youtube.com/watch?v=Y-rmzh0PI3c" },

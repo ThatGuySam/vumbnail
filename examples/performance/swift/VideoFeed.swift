@@ -1,5 +1,9 @@
 import SwiftUI
 
+/// Lists videos. The first picture loads at once and the rest wait.
+///
+/// - [Docs](https://vumbnail.com/docs/performance/?lang=swift)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct VideoFeed: View {
     let ids: [String]
 

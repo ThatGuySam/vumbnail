@@ -1,7 +1,21 @@
 import { FlatList, Image, Linking, Pressable, useWindowDimensions } from "react-native";
 
-type Video = { id: string; title: string; href: string };
+/** One video. */
+type Video = {
+  /** The Vimeo or YouTube video id. */
+  id: string;
+  /** The video's title, for screen readers. */
+  title: string;
+  /** The page the picture opens. */
+  href: string;
+};
 
+/**
+ * Shows a grid of videos. Each picture opens its video.
+ *
+ * @see {@link https://vumbnail.com/docs/page-of-videos/?lang=native Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function VideoGrid({ videos }: { videos: Video[] }) {
   const { width } = useWindowDimensions();
   const columns = Math.max(1, Math.floor(width / 240));

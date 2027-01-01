@@ -1,5 +1,11 @@
 import Image from "next/image";
 
+/**
+ * Lists videos. The first picture loads at once and the rest wait.
+ *
+ * @see {@link https://vumbnail.com/docs/performance/?lang=next Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export default function Page() {
   return (
     <>

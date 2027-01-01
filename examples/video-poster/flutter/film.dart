@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+/// Plays your own video file, with a poster from Vumbnail.
+///
+/// See also:
+///
+///  * [Docs](https://vumbnail.com/docs/video-poster/?lang=flutter)
+///  * [Build a new one](https://vumbnail.com/embed-builder/)
 class Film extends StatefulWidget {
   const Film({super.key});
 

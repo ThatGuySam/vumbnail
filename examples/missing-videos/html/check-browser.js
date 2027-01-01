@@ -1,4 +1,9 @@
-// host is "vimeo" or "youtube".
+/**
+ * Checks whether a video has a picture. host is "vimeo" or "youtube".
+ *
+ * @see {@link https://vumbnail.com/docs/missing-videos/ Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 function checkVideo(id, host, done) {
   const size = host === "vimeo" ? "small" : "mqdefault";
   const picture = new Image();

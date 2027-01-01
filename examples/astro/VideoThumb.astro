@@ -1,6 +1,14 @@
 ---
+/**
+ * Shows a video's thumbnail in a 16:9 box.
+ *
+ * @see {@link https://vumbnail.com/docs/astro/ Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 interface Props {
+  /** The Vimeo or YouTube video id. */
   id: string;
+  /** The video's title, for screen readers. */
   title: string;
 }
 const { id, title } = Astro.props;

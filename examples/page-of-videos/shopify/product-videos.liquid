@@ -1,3 +1,9 @@
+{% comment %}
+  Shows a product's videos in a grid. Each picture opens its video.
+
+  Docs: https://vumbnail.com/docs/page-of-videos/?lang=liquid
+  Build a new one: https://vumbnail.com/embed-builder/
+{% endcomment %}
 {% assign videos = product.media | where: 'media_type', 'external_video' %}
 <ul class="videos">
   {% for video in videos %}

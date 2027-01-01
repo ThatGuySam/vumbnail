@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/ThatGuySam/vumbnail/discussions
+    about: Get help with your own page
+  - name: Read the docs
+    url: https://vumbnail.com/docs/
+    about: Every address, size and platform

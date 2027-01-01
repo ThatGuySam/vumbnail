@@ -17,6 +17,12 @@ function mysite_click_to_play_init() {
 	add_shortcode( 'mysite_click_to_play', 'mysite_click_to_play' );
 }
 
+/**
+ * Shows a video's poster and loads the player only when someone presses play.
+ *
+ * @link https://vumbnail.com/docs/click-to-play/?lang=php Docs
+ * @link https://vumbnail.com/embed-builder/ Build a new one
+ */
 function mysite_click_to_play( $atts ) {
 	$atts = shortcode_atts(
 		array(

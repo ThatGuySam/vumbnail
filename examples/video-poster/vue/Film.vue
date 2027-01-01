@@ -1,3 +1,9 @@
+<!--
+  Plays your own video file, with a poster from Vumbnail.
+
+  Docs: https://vumbnail.com/docs/video-poster/?lang=vue
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
 <template>
   <video
     controls

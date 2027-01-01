@@ -1,6 +1,12 @@
 import { FlatList, Image } from "react-native";
 
-type Video = { id: string; title: string };
+/** One video. */
+type Video = {
+  /** The Vimeo or YouTube video id. */
+  id: string;
+  /** The video's title, for screen readers. */
+  title: string;
+};
 
 function Thumbnail({ id, title }: Video) {
   return (
@@ -13,6 +19,12 @@ function Thumbnail({ id, title }: Video) {
   );
 }
 
+/**
+ * Lists videos. The first picture loads at once and the rest wait.
+ *
+ * @see {@link https://vumbnail.com/docs/performance/?lang=native Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function VideoFeed({ videos }: { videos: Video[] }) {
   return (
     <FlatList

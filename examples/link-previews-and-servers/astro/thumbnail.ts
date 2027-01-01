@@ -1,3 +1,9 @@
+/**
+ * Downloads a video's picture. Returns null when there is none.
+ *
+ * @see {@link https://vumbnail.com/docs/link-previews-and-servers/?lang=astro Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export async function getThumbnail(id: string): Promise<Uint8Array | null> {
   const response = await fetch(`https://vumbnail.com/${id}.jpg`);
   const name = response.headers.get("content-disposition") ?? "";

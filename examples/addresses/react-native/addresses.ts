@@ -1,3 +1,9 @@
+/**
+ * Every kind of picture address, one of each.
+ *
+ * @see {@link https://vumbnail.com/docs/addresses/?lang=native Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export const addresses = {
   // Vimeo, 640 by 360
   vimeo: "https://vumbnail.com/466491.jpg",

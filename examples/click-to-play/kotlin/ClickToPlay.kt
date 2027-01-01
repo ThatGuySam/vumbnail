@@ -22,6 +22,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import coil3.compose.AsyncImage
 
+/**
+ * Shows a video's poster and loads the player only when someone presses play.
+ *
+ * - [Docs](https://vumbnail.com/docs/click-to-play/?lang=kotlin)
+ * - [Build a new one](https://vumbnail.com/embed-builder/)
+ */
 @Composable
 fun ClickToPlay(id: String, title: String) {
     var playing by rememberSaveable { mutableStateOf(false) }

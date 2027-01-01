@@ -1,5 +1,9 @@
 import SwiftUI
 
+/// Shows a video's still picture.
+///
+/// - [Docs](https://vumbnail.com/docs/quickstart/?lang=swift)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 struct Poster: View {
     @Environment(\.displayScale) private var scale
 

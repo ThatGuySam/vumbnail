@@ -1,7 +1,18 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
-defineProps<{ id: string; title: string }>();
+/**
+ * Shows a video's poster and loads the player only when someone presses play.
+ *
+ * @see {@link https://vumbnail.com/docs/click-to-play/?lang=vue Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
+defineProps<{
+  /** The Vimeo video id. */
+  id: string;
+  /** The video's title, for screen readers. */
+  title: string;
+}>();
 const playing = ref(false);
 </script>
 

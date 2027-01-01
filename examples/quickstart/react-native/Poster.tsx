@@ -1,5 +1,11 @@
 import { Image } from "react-native";
 
+/**
+ * Shows a video's still picture.
+ *
+ * @see {@link https://vumbnail.com/docs/quickstart/?lang=native Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function Poster() {
   return (
     <Image

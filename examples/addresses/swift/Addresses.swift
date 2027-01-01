@@ -1,5 +1,9 @@
 import Foundation
 
+/// Every kind of picture address, one of each.
+///
+/// - [Docs](https://vumbnail.com/docs/addresses/?lang=swift)
+/// - [Build a new one](https://vumbnail.com/embed-builder/)
 enum Addresses {
     // Vimeo, 640 by 360
     static let vimeo = URL(string: "https://vumbnail.com/466491.jpg")

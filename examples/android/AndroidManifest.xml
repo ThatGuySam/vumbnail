@@ -1,3 +1,9 @@
+<!--
+  Lets the app load pictures from the internet.
+
+  Docs: https://vumbnail.com/docs/android/
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
 </manifest>

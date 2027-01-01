@@ -1,0 +1,32 @@
+<!--
+  Shows a video's poster and loads the player only when someone presses play.
+
+  Docs: https://vumbnail.com/examples/srcdoc-iframe-for-lighthouse/
+  Build a new one: https://vumbnail.com/embed-builder/
+-->
+<iframe
+  title="Cosmos Laundromat"
+  width="640"
+  height="360"
+  style="display: block; width: 100%; max-width: 640px; height: auto; aspect-ratio: 16/9; border: 0"
+  allow="autoplay; fullscreen; picture-in-picture"
+  allowfullscreen
+  srcdoc="
+    <style>
+      body { margin: 0 }
+      a { display: grid; place-items: center; height: 100vh }
+      img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+      svg { position: relative; padding: 12px 20px; background: #ff4936; color: #1d0810 }
+    </style>
+    <a
+      href='https://www.youtube-nocookie.com/embed/Y-rmzh0PI3c?autoplay=1&amp;mute=1&amp;playsinline=1'
+      referrerpolicy='strict-origin-when-cross-origin'
+      aria-label='Play Cosmos Laundromat'
+    >
+      <img src='https://vumbnail.com/Y-rmzh0PI3c.jpg' alt=''>
+      <svg width='24' height='24' viewBox='0 0 24 24' aria-hidden='true'>
+        <path fill='currentColor' d='M5 2L22 12 5 22Z'/>
+      </svg>
+    </a>
+  "
+></iframe>

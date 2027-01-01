@@ -1,6 +1,14 @@
 import Image from "next/image";
 
-type Video = { id: string; title: string; href: string };
+/** One video. */
+type Video = {
+  /** The Vimeo or YouTube video id. */
+  id: string;
+  /** The video's title, for screen readers. */
+  title: string;
+  /** The page the picture opens. */
+  href: string;
+};
 
 const videos: Video[] = [
   { id: "466491", title: "Drifters of the deep", href: "https://vimeo.com/466491" },
@@ -37,6 +45,12 @@ function VideoCard({ id, title, href }: Video) {
   );
 }
 
+/**
+ * Shows a grid of videos. Each picture opens its video.
+ *
+ * @see {@link https://vumbnail.com/docs/page-of-videos/?lang=next Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function VideoGrid() {
   return (
     <ul

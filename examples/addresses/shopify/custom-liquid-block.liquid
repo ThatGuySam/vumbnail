@@ -1,26 +1,33 @@
-<!-- Vimeo, 640 by 360 -->
+{% comment %}
+  Every kind of picture address, one of each.
+
+  Docs: https://vumbnail.com/docs/addresses/?lang=liquid
+  Build a new one: https://vumbnail.com/embed-builder/
+{% endcomment %}
+
+{% comment %} Vimeo, 640 by 360 {% endcomment %}
 <img src="https://vumbnail.com/466491.jpg"
   width="640" height="360" alt="Drifters of the deep">
 
-<!-- Vimeo, cut to 4:3 -->
+{% comment %} Vimeo, cut to 4:3 {% endcomment %}
 <img src="https://vumbnail.com/466491_medium.jpg"
   width="200" height="150" alt="Drifters of the deep">
 <img src="https://vumbnail.com/466491_small.jpg"
   width="100" height="75" alt="Drifters of the deep">
 
-<!-- YouTube, 480 by 360, bars cropped off -->
+{% comment %} YouTube, 480 by 360, bars cropped off {% endcomment %}
 <img src="https://vumbnail.com/Y-rmzh0PI3c.jpg"
   width="640" height="360" alt="Cosmos Laundromat"
   style="aspect-ratio: 16 / 9; object-fit: cover">
 
-<!-- YouTube, 320 by 180, no bars -->
+{% comment %} YouTube, 320 by 180, no bars {% endcomment %}
 <img src="https://vumbnail.com/Y-rmzh0PI3c_mqdefault.jpg"
   width="320" height="180" alt="Cosmos Laundromat">
 
-<!-- YouTube playlist, first video -->
+{% comment %} YouTube playlist, first video {% endcomment %}
 <img src="https://vumbnail.com/playlist?list=PLAYLIST_ID.jpg"
   width="480" height="360" alt="First video in the playlist">
 
-<!-- A whole link works too -->
+{% comment %} A whole link works too {% endcomment %}
 <img src="https://vumbnail.com/https://vimeo.com/466491"
   width="640" height="360" alt="Drifters of the deep">

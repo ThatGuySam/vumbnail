@@ -1,0 +1,20 @@
+name: A thumbnail is wrong or missing
+description: A picture is black, old, blurry or the wrong one
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A black picture usually means the video is private or was not found. [Errors and missing videos](https://vumbnail.com/docs/missing-videos/) lists the reasons. Issues are public, so please do not post the link to an unlisted video.
+  - type: input
+    id: address
+    attributes:
+      label: Thumbnail address
+      placeholder: https://vumbnail.com/466491.jpg
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you see, and what did you expect?
+    validations:
+      required: true

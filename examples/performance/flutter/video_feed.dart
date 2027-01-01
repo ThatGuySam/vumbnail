@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 
 typedef Video = ({String id, String title});
 
+/// Lists videos. The first picture loads at once and the rest wait.
+///
+/// See also:
+///
+///  * [Docs](https://vumbnail.com/docs/performance/?lang=flutter)
+///  * [Build a new one](https://vumbnail.com/embed-builder/)
 class VideoFeed extends StatelessWidget {
   const VideoFeed({super.key, required this.videos});
 

@@ -1,7 +1,19 @@
 import { useState } from "react";
 
-type VideoPlayerProps = { id: string; title: string };
+/** The video to show. */
+type VideoPlayerProps = {
+  /** The Vimeo video id. */
+  id: string;
+  /** The video's title, for screen readers. */
+  title: string;
+};
 
+/**
+ * Shows a video's poster and loads the player only when someone presses play.
+ *
+ * @see {@link https://vumbnail.com/docs/click-to-play/?lang=react Docs}
+ * @see {@link https://vumbnail.com/embed-builder/ Build a new one}
+ */
 export function VideoPlayer({ id, title }: VideoPlayerProps) {
   const [playing, setPlaying] = useState(false);
 

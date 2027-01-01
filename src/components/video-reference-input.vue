@@ -17,6 +17,13 @@ async function getVideoReferences() {
     return videoReferences
 }
 
+// Wait for a pause, so half-typed links aren't saved
+const saveReferenceSoon = debounce(async (videoReference) => {
+    const { saveReference } = await getVideoReferences()
+
+    await saveReference(videoReference)
+}, 750)
+
 export default {
     props: {
         autofocus: {
@@ -123,12 +130,8 @@ export default {
         videoId(newId) {
             this.$emit('update:videoId', newId)
 
-            if (newId.length !== 0 && isSupportedVideoUrl(this.videoReference)) {
-                getVideoReferences()
-                    .then(async ({ saveReference }) => {
-                        await saveReference(this.videoReference)
-                    })
-            }
+            if (newId.length !== 0 && isSupportedVideoUrl(this.videoReference))
+                saveReferenceSoon(this.videoReference)
         },
 
         provider(newProvider) {

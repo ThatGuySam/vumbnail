@@ -1,11 +1,14 @@
 import { expect, it, vi } from 'vitest'
 import { createRenderer, h } from 'vue'
 
+// @ts-expect-error - TypeScript can't read Vue components on its own
 import VideoReferenceInput from '../../src/components/video-reference-input.vue'
 
 // Saved videos live in the browser's storage
+const savedReferences: string[] = []
+
 vi.mock( '../../helpers/video-references.js', () => ( {
-    saveReference: async () => {},
+    saveReference: async ( reference: string ) => savedReferences.push( reference ),
 } ) )
 
 /**
@@ -90,6 +93,15 @@ for ( const [ text, videoId, provider ] of examples ) {
         expect( emitted.videoReference.at( -1 ) ).toBe( text )
     } )
 }
+
+it( 'Saves a link once, after typing stops', async () => {
+    savedReferences.length = 0
+
+    await mountInput().type( 'https://vimeo.com/3586290781' )
+    await new Promise( resolve => setTimeout( resolve, 1000 ) )
+
+    expect( savedReferences ).toEqual( [ 'https://vimeo.com/3586290781' ] )
+} )
 
 it( 'Accepts links that have no video yet', async () => {
     const { emitted, errors, type } = mountInput()

@@ -146,7 +146,7 @@ The examples are kept up to date with vumbnail.com. The other folders are an old
 <details>
 <summary>Run the older website</summary>
 
-You need Node 20 and pnpm 10.
+You need Node 22 and pnpm 10.
 
 ```sh
 pnpm install

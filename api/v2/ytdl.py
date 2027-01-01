@@ -33,12 +33,13 @@ async def get_info(q: str, f: str = DEFAULT_FORMAT):
         "retries": 3,
         "encoding": "utf8",
     }
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        try:
+    try:
+        # The constructor parses the format, so it raises on a malformed `f`.
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             res = ydl.extract_info(q, download=False)
             return JSONResponse(res, headers={"Cache-Control": "no-store, s-maxage=0"})
-        except Exception as e:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=repr(e), headers={"Cache-Control": "no-store, max-age=0"})
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=repr(e), headers={"Cache-Control": "no-store, max-age=0"})
 
 
 @app.get("/api/version", status_code=status.HTTP_200_OK)

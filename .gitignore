@@ -12,6 +12,7 @@ node_modules/
 # Dev Tools
 .turbo
 /.tsimp
+__pycache__/
 
 # logs
 npm-debug.log*

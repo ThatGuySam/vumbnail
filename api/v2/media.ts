@@ -9,7 +9,7 @@ import '../../helpers/sentry-init.js'
 import 'dotenv/config'
 import axios from 'axios'
 import has from 'just-has'
-import type { VercelRequest, VercelResponse } from '@vercel/node'
+import type { VercelRequest, VercelResponse } from '../../types/vercel.js'
 import * as Sentry from '@sentry/node'
 
 /**

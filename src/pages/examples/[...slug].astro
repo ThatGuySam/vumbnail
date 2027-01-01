@@ -5,7 +5,7 @@ import Layout from '../../layouts/default.astro'
 import { mapExamplesToPages } from '../../../helpers/map-examples-to-page.js'
 
 export async function getStaticPaths() {
-    const allExamples = await Astro.glob('../../../examples/**/*.md')
+    const allExamples = Object.values(import.meta.glob('../../../examples/**/*.md', { eager: true }))
 
     return await mapExamplesToPages(allExamples)
 }

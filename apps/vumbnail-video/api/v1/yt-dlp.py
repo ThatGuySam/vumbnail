@@ -16,7 +16,9 @@ async def http_exception_handler(request, exc):
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request, exc):
-    return PlainTextResponse(str(exc), status_code=status.HTTP_400_BAD_REQUEST)
+    # str(exc) includes server file paths in current FastAPI versions.
+    detail = "; ".join(f"{'.'.join(map(str, error['loc']))}: {error['msg']}" for error in exc.errors())
+    return PlainTextResponse(detail, status_code=status.HTTP_400_BAD_REQUEST)
 
 @app.get("/favicon.ico", status_code=status.HTTP_200_OK)
 async def favicon_blank():

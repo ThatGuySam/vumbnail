@@ -1,7 +1,7 @@
 ---
 import { mapExamplesToPages } from '../../helpers/map-examples-to-page'
 
-const allExamples = await Astro.glob('../../examples/**/*.md')
+const allExamples = Object.values(import.meta.glob('../../examples/**/*.md', { eager: true }))
 
 const allExamplePages = await mapExamplesToPages(allExamples)
 

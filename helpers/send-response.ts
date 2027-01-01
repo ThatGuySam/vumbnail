@@ -1,7 +1,7 @@
 import axios from 'axios'
 import has from 'just-has'
 
-import type { VercelRequest, VercelResponse } from '@vercel/node'
+import type { VercelRequest, VercelResponse } from '../types/vercel.js'
 import type { MediaExtension, PixelMediaExtension } from '../src/types.js'
 import { vercelUrl } from './get-vercel-url.js'
 

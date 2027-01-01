@@ -1,13 +1,12 @@
 // import url from 'url'
 import path from 'node:path'
-import urlParser from 'js-video-url-parser'
-import type { VideoInfo } from 'js-video-url-parser/lib/urlParser.js'
 import mapValues from 'just-map-values'
 
 import { removeFilenameOptions, sizeOptions } from '../helpers/get-thumbnail-url.js'
 import type { MediaExtension, Provider, VideoId, VideoOptions } from '../src/types.js'
 import type { Global } from './env.js'
 import { mediaExtensions } from './constants.js'
+import { parseVideoUrl } from './parse-video-url.js'
 import { onlyDigits, trimNonAlpha } from './utils.js'
 
 declare const globalThis: Global
@@ -63,28 +62,29 @@ export function isSupportedVideoUrl ( maybeUrl: string ): boolean {
         return false
     }
 
-    // https://github.com/Zod-/jsVideoUrlParser#readme
-    // @ts-expect-error - js-video-url-parser is not fully typed
-    const urlDetails = urlParser.parse( maybeUrl )
-
-    if ( !urlDetails || !urlDetails.provider ) {
-        return false
-    }
-
-    // Reject URls with unsupported video IDs
-    if ( !isValidId( urlDetails.id ) ) {
-        return false
-    }
-
     const supportedProviders = [
         'youtube',
         'vimeo',
     ]
 
     try {
+        // https://github.com/Zod-/jsVideoUrlParser#readme
+        const urlDetails = parseVideoUrl( maybeUrl )
+
+        // Channel links have a provider but no video ID
+        if ( !urlDetails?.provider || !urlDetails.id ) {
+            return false
+        }
+
+        // Reject URls with unsupported video IDs
+        if ( !isValidId( urlDetails.id ) ) {
+            return false
+        }
+
         return supportedProviders.includes( urlDetails.provider )
     }
     catch ( error ) {
+        // The parser throws on a malformed escape, like a half-typed %2F
         return false
     }
 }
@@ -308,8 +308,11 @@ function parsePathContainingUrl ( thumbnailPath: string ): VideoOptions {
     thumbnailPath = thumbnailPath.replace( 'https:/', 'https://' )
 
     // Parse the new url as a video url
-    // @ts-expect-error - js-video-url-parser is not fully typed
-    const urlDetails: VideoInfo = urlParser.parse( thumbnailPath )
+    const urlDetails = parseVideoUrl( thumbnailPath )
+
+    if ( !urlDetails ) {
+        throw new Error( `Could not find a video in URL: ${ thumbnailPath }` )
+    }
 
     return {
         provider: urlDetails.provider as Provider,

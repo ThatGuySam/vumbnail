@@ -7,6 +7,7 @@ Shared code for the older [server](../api/README.md) and [website](../src/README
 | File | What it does |
 | --- | --- |
 | [url.ts](url.ts) | Turns an address into a site, video id, size and file ending |
+| [parse-video-url.ts](parse-video-url.ts) | Reads a full video link, and stops harmful ones from hanging the server |
 | [get-thumbnail-url.ts](get-thumbnail-url.ts) | Lists the sizes and finds the picture on Vimeo or YouTube |
 | [get-ffmpeg-url.ts](get-ffmpeg-url.ts) | Asks the [video lookup service](../apps/vumbnail-video/README.md) for a file FFmpeg can read |
 | [get-clip-from-video-url.ts](get-clip-from-video-url.ts) | Makes a short clip with FFmpeg |

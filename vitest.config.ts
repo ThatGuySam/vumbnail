@@ -1,8 +1,9 @@
 /// <reference types="vitest" />
 
-import { defineConfig } from 'vitest/config'
+import { getViteConfig } from 'astro/config'
 import tsconfigPaths from 'vite-tsconfig-paths'
 
-export default defineConfig( {
+// Astro's config lets tests import Vue components
+export default getViteConfig( {
     plugins: [ tsconfigPaths() ],
 } )

@@ -1,7 +1,7 @@
 <script>
-import urlParser from 'js-video-url-parser'
 import debounce from 'just-debounce'
 
+import { parseVideoUrl } from '../../helpers/parse-video-url'
 import {
     getProviderAndIdFromFilename,
     isSupportedVideoUrl,
@@ -65,7 +65,7 @@ export default {
             if (isValidId(this.videoReference))
                 return this.videoReference
 
-            const urlDetails = urlParser.parse(this.videoReference)
+            const urlDetails = parseVideoUrl(this.videoReference)
 
             return urlDetails.id
         },
@@ -74,19 +74,13 @@ export default {
             if (this.videoId.length === 0)
                 return ''
 
-            const {
-                provider,
-            } = getProviderAndIdFromFilename(`${this.videoId}.jpg`)
-
-            return provider
-        },
-
-        emitNonEmptyReference(videoReference) {
-            // Cancel if the reference is empty
-            if (videoReference.trim().length === 0)
-                throw new Error('Cannot emit empty reference')
-
-            this.$emit('update:videoReference', videoReference)
+            // A YouTube ID has no clear provider until all 11 characters are typed
+            try {
+                return getProviderAndIdFromFilename(`${this.videoId}.jpg`).provider
+            }
+            catch {
+                return ''
+            }
         },
 
     },
@@ -106,6 +100,16 @@ export default {
 
                 this.emitNonEmptyReference(latestReference)
             })
+    },
+
+    methods: {
+        emitNonEmptyReference(videoReference) {
+            // Keep the last video on the page while the input is empty
+            if (videoReference.trim().length === 0)
+                return
+
+            this.$emit('update:videoReference', videoReference)
+        },
     },
 
     watch: {

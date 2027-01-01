@@ -28,7 +28,10 @@ function decodeQueryPart ( part: string ) {
 }
 
 function isSlowTime ( value: string ) {
-    return value.length > maxUncheckedTimeLength && !letterTimePattern.test( value )
+    // The parser gives up at once on a value that doesn't start with a digit
+    return value.length > maxUncheckedTimeLength
+        && /^\d/.test( value )
+        && !letterTimePattern.test( value )
 }
 
 /**

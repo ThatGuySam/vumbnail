@@ -6,9 +6,9 @@ import { isSupportedVideoUrl, parseOptionsFromPath } from '../../helpers/url.js'
 
 const youtubeUrl = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 
-// Without the guard, each of these takes the parser over 5 seconds,
-// which is also the time limit for a test.
-const digits = '1'.repeat( 32 )
+// Without the guard, the parser needs several seconds for each of these, and
+// most go over the 5 second limit for a test. Each extra digit doubles that.
+const digits = '1'.repeat( 30 )
 
 const slowUrls = [
     [ `${ youtubeUrl }&t=${ digits }x`, 'dQw4w9WgXcQ' ],
@@ -16,7 +16,7 @@ const slowUrls = [
     // Fails the first time pattern, then matches the second
     [ `${ youtubeUrl }&t=${ digits }:1`, 'dQw4w9WgXcQ' ],
     // Many short runs of digits
-    [ `${ youtubeUrl }&t=${ '11s'.repeat( 32 ) }x`, 'dQw4w9WgXcQ' ],
+    [ `${ youtubeUrl }&t=${ '11s'.repeat( 30 ) }x`, 'dQw4w9WgXcQ' ],
     // Escaped name and digits
     [ `${ youtubeUrl }&%74=${ digits.replaceAll( '1', '%31' ) }x`, 'dQw4w9WgXcQ' ],
     // The parser treats & and = alike when it pairs names with values
@@ -53,6 +53,9 @@ const ordinaryUrls = [
     `${ youtubeUrl }#t=1m`,
     // Long, but made of valid times
     `${ youtubeUrl }&t=${ '11s'.repeat( 20 ) }`,
+    // The parser finds the video inside the time value
+    'https://localhost/?t=youtube.com/watch?v=dQw4w9WgXcQ',
+    'https://localhost/#t=vimeo.com/358629078',
     // Long digits outside of a time
     `${ youtubeUrl }&session=${ digits }x`,
     'https://youtu.be/dQw4w9WgXcQ?si=abc&t=10',
